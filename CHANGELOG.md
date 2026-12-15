@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **2026-12-14 — Streamable HTTP with CORS for browser MCP clients:** llama.cpp's Web UI could not connect to the stdio-only MCP process. The CLI now serves HTTP on loopback port 8000 by default, with `ISAAC_MCP_HTTP_PORT` and `ISAAC_MCP_CORS_ORIGINS` overrides; the stdio launch scripts retain stdio mode. HTTP and llama.cpp were not live-verified.
+- **2026-12-14 — Native Windows batch launcher:** added `scripts/run_isaac_sim.bat` for existing batch workflows, using `ISAACSIM_ROOT`, `ISAACSIM_ENGINE`, and `ISAAC_MCP_PORT` instead of machine-specific paths. Static review only; Isaac Sim was not launched from this batch file.
 - **`set_drive_params` writes a joint drive's gains** in the units `get_joint_config` reports, converting to USD's per-degree storage. Before it, `execute_script` was the only write path, and writing a reported gain raw made the drive 57.3x stiffer with no error. On Newton the running solver keeps its old gain, and the response says so.
 - **Browser live view for headless Isaac Sim** — `--live-view` on `run_isaac_sim.sh` / `run_isaac_sim.ps1` (or `ISAAC_LIVE_VIEW=1`) serves the scene camera as MJPEG on `127.0.0.1:18200`, playing or stopped. The port follows the MCP port, or set `ISAAC_LIVE_VIEW_PORT`. On a machine with no monitor there was no way to watch what a prompt did short of `capture_image` stills.
 

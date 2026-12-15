@@ -57,7 +57,9 @@ cd isaacsim-mcp-server
 
 > [!IMPORTANT]
 > **Linux** and **Windows** are supported. On Windows, use the PowerShell
-> launcher `scripts/run_isaac_sim.ps1` in place of the `.sh` scripts (see below).
+> launcher `scripts/run_isaac_sim.ps1`, or `scripts/run_isaac_sim.bat` when your
+> workflow needs a native batch entry point (see below), in place of the `.sh`
+> scripts.
 > macOS is not supported because NVIDIA Isaac Sim does not run on macOS.
 
 > [!NOTE]
@@ -127,6 +129,16 @@ then a local source build, then `C:\isaacsim`, then `%USERPROFILE%\isaacsim`. It
 also creates a writable USD working directory (`.cache\usd`) since Windows has no
 `/tmp`.
 
+**For batch-based Windows workflows**, use the native batch launcher. It honors
+`ISAACSIM_ROOT`, `ISAACSIM_ENGINE` (`physx` or `newton`), and `ISAAC_MCP_PORT`,
+and forwards remaining arguments to Isaac Sim:
+
+```bat
+set ISAACSIM_ROOT=C:\path\to\isaacsim
+set ISAACSIM_ENGINE=physx
+scripts\run_isaac_sim.bat --no-window
+```
+
 <details>
 <summary>Optional: Beaver3D / NVIDIA API keys for 3D generation</summary>
 
@@ -145,6 +157,29 @@ $env:NVIDIA_API_KEY = "<your nvidia api key>"
 ```
 
 </details>
+
+### llama.cpp browser MCP client (Streamable HTTP)
+
+The `isaacsim-mcp-server` entry point serves Streamable HTTP on
+`http://127.0.0.1:8000/mcp` by default, with CORS enabled for browser-based MCP
+clients such as llama.cpp's Web UI. Set `ISAAC_MCP_HTTP_PORT` to change the HTTP
+port and `ISAAC_MCP_CORS_ORIGINS` to a comma-separated list of browser origins
+when you want to restrict access. The listener binds to loopback by default.
+
+```json
+{
+  "mcpServers": {
+    "isaac-sim": {
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}
+```
+
+`ISAAC_MCP_PORT` continues to select the separate Isaac extension socket port
+(default `8766`). The documented `scripts/run_mcp_server.sh` and
+`scripts/run_mcp_server.ps1` launchers keep their stdio behavior; set
+`ISAAC_MCP_TRANSPORT=streamable-http` to run HTTP through either launcher.
 
 ### 3. Connect your IDE
 
@@ -371,8 +406,8 @@ Add a Franka robot at the origin and a Go1 quadruped at [2, 0, 0].
 ## Architecture
 
 ```text
-MCP Client (IDE)
-      |
+MCP Client (IDE or browser)
+      | stdio or Streamable HTTP
       v
 isaacsim-mcp-server          (PyPI package / CLI)
       |

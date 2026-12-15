@@ -26,11 +26,15 @@
 Registers all tools from tools/ submodules and starts the FastMCP server.
 """
 
+import argparse
 import logging
+import os
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator, Dict
 
+import uvicorn
 from mcp.server.fastmcp import FastMCP
+from starlette.middleware.cors import CORSMiddleware
 
 from isaac_mcp.connection import get_isaac_connection, reset_isaac_connection
 from isaac_mcp.tools import register_all_tools
@@ -134,9 +138,39 @@ mcp = FastMCP(
 
 register_all_tools(mcp, get_isaac_connection)
 
+# Streamable HTTP is the default entry-point transport for browser MCP clients
+# such as llama.cpp's Web UI. The MCP shell launchers opt into stdio explicitly.
+_http_app = CORSMiddleware(
+    mcp.streamable_http_app(),
+    allow_origins=[
+        origin.strip()
+        for origin in os.environ.get("ISAAC_MCP_CORS_ORIGINS", "*").split(",")
+        if origin.strip()
+    ],
+    allow_methods=["*"],
+    allow_headers=["*", "mcp-session-id"],
+    expose_headers=["mcp-session-id"],
+)
+
 
 def main():
-    mcp.run()
+    parser = argparse.ArgumentParser(description="Isaac Sim MCP server")
+    parser.add_argument(
+        "--transport",
+        choices=("stdio", "streamable-http"),
+        default=os.environ.get("ISAAC_MCP_TRANSPORT", "streamable-http"),
+        help="MCP transport (default: ISAAC_MCP_TRANSPORT or streamable-http)",
+    )
+    args = parser.parse_args()
+
+    if args.transport == "stdio":
+        mcp.run(transport="stdio")
+        return
+
+    host = os.environ.get("ISAAC_MCP_HTTP_HOST", "127.0.0.1")
+    port = int(os.environ.get("ISAAC_MCP_HTTP_PORT", "8000"))
+    logger.info("Starting Streamable HTTP MCP server at http://%s:%d/mcp", host, port)
+    uvicorn.run(_http_app, host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

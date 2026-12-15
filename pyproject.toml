@@ -38,6 +38,8 @@ dependencies = [
     # exercised end to end here, and for a published package being stricter
     # than necessary is the safe direction.
     "mcp[cli]>=1.9.0,<2",
+    "starlette>=0.46.0",
+    "uvicorn>=0.34.0",
 ]
 
 [dependency-groups]

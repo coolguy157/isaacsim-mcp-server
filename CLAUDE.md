@@ -31,8 +31,12 @@ python scripts/smoke_test.py --port 8767   # a second instance (e.g. 5.1 alongsi
 Two processes, one JSON-over-TCP hop (localhost:8766, `ISAAC_MCP_PORT` to change):
 
 ```
-MCP client → isaac_mcp/ (FastMCP, stdio) → socket → isaac.sim.mcp_extension/ (Omniverse ext) → adapter → Isaac Sim APIs
+MCP client → isaac_mcp/ (FastMCP, stdio or Streamable HTTP) → socket → isaac.sim.mcp_extension/ (Omniverse ext) → adapter → Isaac Sim APIs
 ```
+
+The installed CLI defaults to Streamable HTTP for browser clients. The
+`run_mcp_server.sh` and `run_mcp_server.ps1` launchers select stdio by default
+for IDE clients; `ISAAC_MCP_TRANSPORT` can override either choice.
 
 **MCP side** — [isaac_mcp/server.py](isaac_mcp/server.py) builds `FastMCP`, attaches the `_INSTRUCTIONS` block (the agent-facing contract doc: workflow, debug loop, silent-failure map), and calls `register_all_tools`. Each module in [isaac_mcp/tools/](isaac_mcp/tools/) exposes `register_tools(mcp, get_connection)`; every tool serializes params, calls `conn.send_command("<category>.<verb>", params)`, and returns `json.dumps(result)`. Tools never raise — errors come back as `{"status": "error", "message": ...}` JSON strings.
 

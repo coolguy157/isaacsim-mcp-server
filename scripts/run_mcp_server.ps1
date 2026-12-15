@@ -39,6 +39,9 @@ $serverModule = Join-Path $repoRoot 'isaac_mcp\server.py'
 if (-not $env:ISAAC_MCP_PORT) {
     $env:ISAAC_MCP_PORT = '8766'
 }
+if (-not $env:ISAAC_MCP_TRANSPORT) {
+    $env:ISAAC_MCP_TRANSPORT = 'stdio'
+}
 
 # $ServerArgs is $null (not an empty array) when nothing trails the script name;
 # normalise so splatting below is always an array.
