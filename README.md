@@ -1,19 +1,21 @@
 # Isaac Sim MCP Server
 
-<!-- mcp-name: io.github.whats2000/isaacsim-mcp-server -->
-
-[![PyPI version](https://img.shields.io/pypi/v/isaacsim-mcp-server)](https://pypi.org/project/isaacsim-mcp-server/)
-[![Isaac Sim 5.1.0 - 6.0.1](https://img.shields.io/badge/Isaac_Sim-5.1.0_--_6.0.1-76b900)](https://developer.nvidia.com/isaac-sim)
+[![Isaac Sim 5.1.0 - 6.1.0 target](https://img.shields.io/badge/Isaac_Sim-5.1.0_--_6.1.0_target-76b900)](https://developer.nvidia.com/isaac-sim)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP Quality](https://archestra.ai/mcp-catalog/api/badge/quality/whats2000/isaacsim-mcp-server)](https://archestra.ai/mcp-catalog/api/badge/quality/whats2000/isaacsim-mcp-server)
-[![isaacsim-mcp-server MCP server](https://glama.ai/mcp/servers/whats2000/isaacsim-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/whats2000/isaacsim-mcp-server)
 
 > Natural language control for NVIDIA Isaac Sim through the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP).
 
+## Fork changes
+
+- **Isaac Sim 6.1.0 target:** this fork uses the V6 adapter for 6.1.0. The upstream-supported range through 6.0.1 is inherited; a live 6.1.0 compatibility sweep has not yet been recorded, so treat 6.1.0 as pending verification.
+- **Windows batch launch:** `scripts/run_isaac_sim.bat` supports existing batch workflows and reads `ISAACSIM_ROOT`, `ISAACSIM_ENGINE`, and `ISAAC_MCP_PORT` from the environment.
+- **llama.cpp browser client:** the CLI provides Streamable HTTP with CORS at `http://127.0.0.1:8000/mcp`; the stdio launch scripts remain available for IDE clients.
+- **Source-only fork:** this fork is not published to PyPI. `pip install isaacsim-mcp-server` installs the upstream distribution and does not include these changes. Clone this repository and install it from source.
+
 Connect any MCP-compatible IDE (Cursor, VS Code, Claude Code, Windsurf, Antigravity, JetBrains) to a running Isaac Sim instance and control it with plain-English prompts -- create robots, build scenes, run simulations, and debug physics all from your editor.
 
-![Robot Simulate Demo](https://raw.githubusercontent.com/whats2000/isaacsim-mcp-server/main/media/franka_pick_place.gif)
+![Robot Simulate Demo](https://raw.githubusercontent.com/coolguy157/isaacsim-mcp-server/main/media/franka_pick_place.gif)
 
 ---
 
@@ -24,33 +26,33 @@ Connect any MCP-compatible IDE (Cursor, VS Code, Claude Code, Windsurf, Antigrav
 - **Step-and-observe** debugging -- step the simulation and inspect prim positions, joint states, and physics in one call
 - **Hot-reload** -- iterate on Python controllers without restarting Isaac Sim
 - **Multi-instance** -- run multiple Isaac Sim sessions side by side on different ports
-- Built for **Isaac Sim 5.1.0 - 6.0.1** (PhysX + Newton) with a modular adapter layer for version isolation
+- Compatibility target: **Isaac Sim 5.1.0 - 6.1.0** (PhysX + Newton); 6.1.0 runtime verification is pending
 
 ---
 
 ## Installation
 
-### Option A: pip install (recommended)
+### Install this fork from source (recommended)
 
 ```bash
-pip install isaacsim-mcp-server
-```
-
-This installs the MCP server and the `isaacsim-mcp-server` CLI. You still need the Isaac Sim extension from the repo (see [Launching Isaac Sim](#2-launch-isaac-sim-with-the-extension) below).
-
-### Option B: From source
-
-```bash
-git clone https://github.com/whats2000/isaacsim-mcp-server
+git clone https://github.com/coolguy157/isaacsim-mcp-server
 cd isaacsim-mcp-server
-./scripts/setup_python_env.sh
+uv sync
 ```
+
+This installs the fork's MCP server and dependencies in `.venv`. You still need
+the Isaac Sim extension from this checkout (see [Launching Isaac Sim](#2-launch-isaac-sim-with-the-extension) below).
+
+> [!NOTE]
+> `pip install isaacsim-mcp-server` installs the upstream PyPI package from
+> `whats2000/isaacsim-mcp-server`; it does not contain this fork's HTTP/CORS or
+> Windows batch changes. This fork has no PyPI release yet.
 
 ### Requirements
 
 | Requirement | Version |
 |-------------|---------|
-| NVIDIA Isaac Sim | `5.1.0` - `6.0.1` (PhysX or Newton) |
+| NVIDIA Isaac Sim | `5.1.0` - `6.0.1` inherited support; `6.1.0` target pending live verification |
 | Python | `3.10+` |
 | `uv` | latest (for source install) |
 | Platform | Linux (Ubuntu 22.04+) or Windows 10/11 |
