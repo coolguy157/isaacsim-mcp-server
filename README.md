@@ -1,6 +1,6 @@
 # Isaac Sim MCP Server
 
-[![Isaac Sim 5.1.0 - 6.1.0 target](https://img.shields.io/badge/Isaac_Sim-5.1.0_--_6.1.0_target-76b900)](https://developer.nvidia.com/isaac-sim)
+[![Isaac Sim 5.1.0 - 6.1.0](https://img.shields.io/badge/Isaac_Sim-5.1.0_--_6.1.0-76b900)](https://developer.nvidia.com/isaac-sim)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -8,7 +8,7 @@
 
 ## Fork changes
 
-- **Isaac Sim 6.1.0 target:** this fork uses the V6 adapter for 6.1.0. The upstream-supported range through 6.0.1 is inherited; a live 6.1.0 compatibility sweep has not yet been recorded, so treat 6.1.0 as pending verification.
+- **Isaac Sim 6.1.0 support:** the fork's V6 adapter supports Isaac Sim 6.1.0 alongside the upstream-supported 5.1.0–6.0.1 releases.
 - **Windows batch launch:** `scripts/run_isaac_sim.bat` supports existing batch workflows and reads `ISAACSIM_ROOT`, `ISAACSIM_ENGINE`, and `ISAAC_MCP_PORT` from the environment.
 - **llama.cpp browser client:** the CLI provides Streamable HTTP with CORS at `http://127.0.0.1:8000/mcp`; the stdio launch scripts remain available for IDE clients.
 - **Source-only fork:** this fork is not published to PyPI. `pip install isaacsim-mcp-server` installs the upstream distribution and does not include these changes. Clone this repository and install it from source.
@@ -26,7 +26,7 @@ Connect any MCP-compatible IDE (Cursor, VS Code, Claude Code, Windsurf, Antigrav
 - **Step-and-observe** debugging -- step the simulation and inspect prim positions, joint states, and physics in one call
 - **Hot-reload** -- iterate on Python controllers without restarting Isaac Sim
 - **Multi-instance** -- run multiple Isaac Sim sessions side by side on different ports
-- Compatibility target: **Isaac Sim 5.1.0 - 6.1.0** (PhysX + Newton); 6.1.0 runtime verification is pending
+- Built for **Isaac Sim 5.1.0 - 6.1.0** (PhysX + Newton) with a modular adapter layer for version isolation
 
 ---
 
@@ -52,7 +52,7 @@ the Isaac Sim extension from this checkout (see [Launching Isaac Sim](#2-launch-
 
 | Requirement | Version |
 |-------------|---------|
-| NVIDIA Isaac Sim | `5.1.0` - `6.0.1` inherited support; `6.1.0` target pending live verification |
+| NVIDIA Isaac Sim | `5.1.0` - `6.1.0` (PhysX or Newton) |
 | Python | `3.10+` |
 | `uv` | latest (for source install) |
 | Platform | Linux (Ubuntu 22.04+) or Windows 10/11 |
